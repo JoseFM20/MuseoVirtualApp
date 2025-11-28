@@ -1,0 +1,368 @@
+export interface Artwork {
+  id: number;
+  title: string;
+  artist: string;
+  year: string;
+  medium: string;
+  museum: string;
+  dimensions: string;
+  genre: string;
+  description: string;
+  imageUrl: string;
+  pageUrl: string;
+}
+
+export const museumData = [
+  {
+    id: 1,
+    title: "La Noche Estrellada",
+    artist: "Vincent van Gogh",
+    year: "1889",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo de Arte Moderno, Nueva York",
+    dimensions: "73.7 × 92.1 cm",
+    genre: "Postimpresionismo",
+    description: "Una de las obras más famosas de Van Gogh, pintada durante su estancia en el sanatorio de Saint-Rémy. Muestra un cielo nocturno turbulento y expresivo sobre un pueblo tranquilo, combinando la observación directa con la imaginación.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/La_noche_estrellada"
+  },
+  {
+    id: 2,
+    title: "El Grito",
+    artist: "Edvard Munch",
+    year: "1893",
+    medium: "Óleo, temple y pastel sobre cartón",
+    museum: "Galería Nacional, Oslo",
+    dimensions: "91 × 73.5 cm",
+    genre: "Expresionismo",
+    description: "Icono del expresionismo que representa la angustia existencial moderna. La figura andrógina emite un grito silencioso contra un fondo de colores intensos y formas distorsionadas que reflejan turbación interior.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/800px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/El_grito_(cuadro)"
+  },
+  // ... agregar 6 obras más con la misma estructura
+  {
+    id: 3,
+    title: "La Gioconda",
+    artist: "Leonardo da Vinci",
+    year: "1503",
+    medium: "Óleo sobre tabla de álamo",
+    museum: "Museo del Louvre, París",
+    dimensions: "77 × 53 cm",
+    genre: "Renacimiento",
+    description: "También conocida como Mona Lisa, es famosa por su enigmática sonrisa y la técnica del sfumato. La composición piramidal y el paisaje dreamlike crean una atmósfera misteriosa que ha fascinado por siglos.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/Gioconda"
+  },
+  {
+    id: 4,
+    title: "Las Meninas",
+    artist: "Diego Velázquez",
+    year: "1656",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo del Prado, Madrid",
+    dimensions: "318 × 276 cm",
+    genre: "Barroco",
+    description: "Obra maestra que juega con la perspectiva y la realidad. Representa a la infanta Margarita rodeada de sus meninas, mientras el pintor se incluye a sí mismo trabajando en un gran lienzo.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/800px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/Las_Meninas"
+  },
+  {
+    id: 5,
+    title: "El Guernica",
+    artist: "Pablo Picasso",
+    year: "1937",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo Reina Sofía, Madrid",
+    dimensions: "349.3 × 776.6 cm",
+    genre: "Cubismo",
+    description: "Representación del bombardeo de Guernica durante la guerra civil española. Usa el cubismo para mostrar el horror y sufrimiento de la guerra con simbolismos como el toro, el caballo y la bombilla.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Mural_del_Gernika.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/Guernica_(cuadro)"
+  },
+  {
+    id: 6,
+    title: "La Última Cena",
+    artist: "Leonardo da Vinci",
+    year: "1498",
+    medium: "Temple y óleo sobre yeso",
+    museum: "Santa Maria delle Grazie, Milán",
+    dimensions: "460 × 880 cm",
+    genre: "Renacimiento",
+    description: "Representa la escena bíblica de la última cena de Jesús con sus apóstoles. Destaca por la composición perspectiva y el momento dramático cuando Jesús anuncia la traición.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%C3%9Altima_Cena_-_Da_Vinci_5.jpg/800px-%C3%9Altima_Cena_-_Da_Vinci_5.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/La_%C3%9Altima_Cena_(cuadro)"
+  },
+  {
+    id: 7,
+    title: "El Beso",
+    artist: "Gustav Klimt",
+    year: "1908",
+    medium: "Óleo y pan de oro sobre lienzo",
+    museum: "Galería Austriaca, Viena",
+    dimensions: "180 × 180 cm",
+    genre: "Modernismo",
+    description: "Obra maestra del Art Nouveau que muestra una pareja abrazada con fondos dorados y patrones decorativos. Combina elementos simbólicos con una estética ornamental muy característica.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/800px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/El_Beso_(Klimt)"
+  },
+  {
+    id: 8,
+    title: "La Joven de la Perla",
+    artist: "Johannes Vermeer",
+    year: "1665",
+    medium: "Óleo sobre lienzo",
+    museum: "Mauritshuis, La Haya",
+    dimensions: "44.5 × 39 cm",
+    genre: "Barroco",
+    description: "Conocida como la 'Mona Lisa del Norte', es un tronie que muestra a una joven con turbante y un pendiente de perla. Destaca por el tratamiento de la luz y la mirada directa del sujeto.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/La_joven_de_la_perla"
+  },
+  {
+    id: 25,
+    title: "La Joven Lechera",
+    artist: "Johannes Vermeer",
+    year: "1658",
+    medium: "Óleo sobre lienzo",
+    museum: "Rijksmuseum, Ámsterdam",
+    dimensions: "45.5 × 41 cm",
+    genre: "Barroco",
+    description: "Retrato doméstico de una sirvienta vertiendo leche. Obra maestra del Barroco holandés.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg/960px-Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/La_Joven_Lechera_(cuadro)"
+  },
+  {
+    id: 26,
+    title: "American Gothic",
+    artist: "Grant Wood",
+    year: "1930",
+    medium: "Óleo sobre tabla",
+    museum: "Art Institute of Chicago",
+    dimensions: "78 × 65.3 cm",
+    genre: "Regionalismo",
+    description: "Icono del arte estadounidense que retrata a una pareja ante una casa de estilo gótico.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg",
+    pageUrl: "https://en.wikipedia.org/wiki/American_Gothic"
+  },
+  {
+    id: 27,
+    title: "La Noche de Primavera",
+    artist: "Edvard Munch",
+    year: "1889",
+    medium: "Óleo sobre lienzo",
+    museum: "Galería Nacional, Oslo",
+    dimensions: "89.5 × 110.5 cm",
+    genre: "Expresionismo",
+    description: "Escena que captura la energía y sensualidad de una noche de primavera en un parque.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Edvard_Munch_-_Spring_%281889%29.jpg",
+    pageUrl: "https://en.wikipedia.org/wiki/Edvard_Munch"
+  },
+  {
+    id: 28,
+    title: "Las Olas en Kanagawa",
+    artist: "Katsushika Hokusai",
+    year: "1830",
+    medium: "Grabado en madera",
+    museum: "Museo Metropolitano, Nueva York",
+    dimensions: "25.2 × 37.1 cm",
+    genre: "Arte Ukiyo-e",
+    description: "Icónica imagen de la serie Treinta y seis vistas del Monte Fuji que muestra olas turbulentas.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/0a/The_Great_Wave_off_Kanagawa.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/La_Gran_Ola_de_Kanagawa"
+  },
+  {
+    id: 29,
+    title: "El Hijo del Hombre",
+    artist: "René Magritte",
+    year: "1964",
+    medium: "Óleo sobre lienzo",
+    museum: "Colección privada",
+    dimensions: "97.5 × 79.4 cm",
+    genre: "Surrealismo",
+    description: "Retrato enigmático de un hombre cuya cara está cubierta por una manzana verde.",
+    imageUrl: "https://www.renemagritte.org/assets/img/paintings/son-of-man.jpg",
+    pageUrl: "https://en.wikipedia.org/wiki/Son_of_Man_(painting)"
+  },
+  {
+    id: 30,
+    title: "La Muchacha de Perlino",
+    artist: "Caravaggio",
+    year: "1596",
+    medium: "Óleo sobre lienzo",
+    museum: "Galería de los Uffizi, Florencia",
+    dimensions: "65.3 × 50.5 cm",
+    genre: "Barroco",
+    description: "Retrato de una joven con perla que destaca por su iluminación dramática característica.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Portrait_of_a_Courtesan_by_Caravaggio.jpg",
+    pageUrl: "https://en.wikipedia.org/wiki/Caravaggio"
+  },
+  {
+    id: 31,
+    title: "Composición VIII",
+    artist: "Wassily Kandinsky",
+    year: "1923",
+    medium: "Óleo sobre lienzo",
+    museum: "Galería Estatal Tretyakov, Moscú",
+    dimensions: "140 × 201 cm",
+    genre: "Abstraccionismo",
+    description: "Obra abstracta que utiliza formas geométricas y colores para crear armonía visual.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvMjAwMi1rYW5kaW5za3ktZW4tc3UtY29udGV4dG8uanBnIiwicmVzaXplLDE1MDB8Zm9ybWF0LHdlYnAiXX0.u319ihKoJlwP0qIR9WiRzqgea8MUXk-DyU6ZcRe/lAlc.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/Wassily_Kandinsky"
+  },
+  {
+    id: 32,
+    title: "Broadway Boogie Woogie",
+    artist: "Piet Mondrian",
+    year: "1942",
+    medium: "Óleo sobre lienzo",
+    museum: "MoMA, Nueva York",
+    dimensions: "127 × 127 cm",
+    genre: "Neoplasticismo",
+    description: "Obra que combina el ritmo del jazz con líneas rectas y colores primarios.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvcGlldC1tb25kcmlhbi0xOTQyLWJyb2Fkd2F5LWJvb2dpZS13b29naWUuanBnIiwicmVzaXplLDE1MDB8Zm9ybWF0LHdlYnAiXX0.ic3gAq9YM6q43j-hp80k9Cb/JXUKQ-KyApIoUMDmZNJs.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/Piet_Mondrian"
+  },
+  {
+    id: 33,
+    title: "Bañistas de Asnières",
+    artist: "Georges Seurat",
+    year: "1884",
+    medium: "Óleo sobre lienzo",
+    museum: "National Gallery, Londres",
+    dimensions: "201 × 300 cm",
+    genre: "Puntillismo",
+    description: "Escena de verano junto al Sena que utiliza la técnica del puntillismo.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvNWVmMzI3NDc5ZDA4ZC5qcGciLCJyZXNpemUsMTUwMHxmb3JtYXQsd2VicCJdfQ.gQMDla6nTgbphrkiKHcrM8B8i6-KcaL6USDX1Rtre6c.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/A_Sunday_Afternoon_on_the_Island_of_La_Grande_Jatte"
+  },
+  {
+    id: 34,
+    title: "Los Jugadores de Cartas",
+    artist: "Paul Cézanne",
+    year: "1892",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo de Orsay, París",
+    dimensions: "47.5 × 57 cm",
+    genre: "Post-impresionismo",
+    description: "Retrato de dos hombres jugando a las cartas que anticipa el cubismo.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvY2FyZF9wbGF5ZXJzLXBhdWxfY2V6YW5uZS5qcGciLCJyZXNpemUsMTUwMHxmb3JtYXQsd2VicCJdfQ.NQ-yu6wyQuL4PdLuiKC1JGZnNfJMas_hy8onRrDVWsw.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne"
+  },
+  {
+    id: 35,
+    title: "Habitación en Arlés",
+    artist: "Vincent van Gogh",
+    year: "1888",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo de Orsay, París",
+    dimensions: "72.6 × 91.3 cm",
+    genre: "Postimpresionismo",
+    description: "Interior simple pero poético que muestra la habitación de Van Gogh en Arlés.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvdmFuLWdvZ2gtaGFiaXRhY2lvbi5qcGciLCJyZXNpemUsMTUwMHxmb3JtYXQsd2VicCJdfQ.oU1nHrNoR_IhRfLNczt8H35TN_lv3HaTeAxga03Mw0g.webp",
+    pageUrl: "https://es.wikipedia.org/wiki/Habitaci%C3%B3n_en_Arl%C3%A9s"
+  },
+  {
+    id: 36,
+    title: "El Matrimonio Arnolfini",
+    artist: "Jan van Eyck",
+    year: "1434",
+    medium: "Óleo sobre tabla",
+    museum: "National Gallery, Londres",
+    dimensions: "82.2 × 60 cm",
+    genre: "Renacimiento Flamenco",
+    description: "Retrato doble meticuloso con abundancia de símbolos y detalles.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvYXJub2xmaW5pX2hpc3RvcmlhLWFydGUxLmpwZyIsInJlc2l6ZSwxNTAwfGZvcm1hdCx3ZWJwIl19.7nv7Dy1ge_Ig5Q65twjLcxlHq2monBUkumV57dwjUuY.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/Jan_van_Eyck"
+  },
+  {
+    id: 37,
+    title: "La Rendición de Breda",
+    artist: "Diego Velázquez",
+    year: "1635",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo del Prado, Madrid",
+    dimensions: "307 × 367 cm",
+    genre: "Barroco",
+    description: "Cuadro histórico que retrata la rendición de la ciudad de Breda.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Vel%C3%A1zquez_-_de_Breda_o_Las_Lanzas_%28Museo_del_Prado%2C_1634-35%29.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/La_Rendici%C3%B3n_de_Breda"
+  },
+  {
+    id: 38,
+    title: "Boda de Caná",
+    artist: "Paolo Veronese",
+    year: "1562",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo del Louvre, París",
+    dimensions: "666 × 562 cm",
+    genre: "Renacimiento Veneciano",
+    description: "Enorme lienzo que retrata el milagro de Jesús convirtiendo agua en vino.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvNjg4OWI3NGFkYjExYi5qcGciLCJyZXNpemUsMTUwMHxmb3JtYXQsd2VicCJdfQ.HfHDCwAZG4dt5NAKjMRHypawRpkNxMJoGmm8SYfMWDg.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/Paolo_Veronese"
+  },
+  {
+    id: 39,
+    title: "Retrato de Erasmo de Rotterdam",
+    artist: "Hans Holbein el Joven",
+    year: "1523",
+    medium: "Óleo sobre madera",
+    museum: "Museo del Louvre, París",
+    dimensions: "42.3 × 32 cm",
+    genre: "Renacimiento",
+    description: "Retrato del humanista que destaca por su precisión y detalle.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Holbein-erasmus.jpg/960px-Holbein-erasmus.jpg",
+    pageUrl: "https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger"
+  },
+  {
+    id: 40,
+    title: "El Concierto",
+    artist: "Johannes Vermeer",
+    year: "1665",
+    medium: "Óleo sobre lienzo",
+    museum: "Isabella Stewart Gardner Museum, Boston",
+    dimensions: "72.5 × 64.8 cm",
+    genre: "Barroco",
+    description: "Tres figuras en una sala tocando música. Obra maestra de luz y composición.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Vermeer_The_Concert.jpg/960px-Vermeer_The_Concert.jpg",
+    pageUrl: "https://en.wikipedia.org/wiki/Johannes_Vermeer"
+  },
+  {
+    id: 41,
+    title: "Los Embajadores",
+    artist: "Hans Holbein el Joven",
+    year: "1533",
+    medium: "Óleo sobre tabla",
+    museum: "National Gallery, Londres",
+    dimensions: "207 × 209.5 cm",
+    genre: "Renacimiento",
+    description: "Retrato doble lleno de símbolos e incluye una anamorfosis de una calavera.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvNWZkZTM0MzlmMmJlNi5qcGciLCJyZXNpemUsMTUwMHxmb3JtYXQsd2VicCJdfQ.1agixneItRV-cNb6RGCXcApY6Tnpc_ko4xIvGKrQ-60.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/The_Ambassadors_(painting)"
+  },
+  {
+    id: 42,
+    title: "Desnudo Bajando una Escalera No. 2",
+    artist: "Marcel Duchamp",
+    year: "1912",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo de Arte de Filadelfia",
+    dimensions: "146 × 89 cm",
+    genre: "Cubismo Dinámico",
+    description: "Obra revolucionaria que muestra movimiento a través de formas superpuestas.",
+    imageUrl: "https://historia-arte.com/_/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbSI6WyJcL2FydHdvcmtcL2ltYWdlRmlsZVwvZGVzbnVkby1lc2NhbGVyYS5qcGciLCJyZXNpemUsMTUwMHxmb3JtYXQsd2VicCJdfQ.yaxLUYRgb8ao6rHE_OTNN8a0gJYwtVfcMMMYvVuQCRA.webp",
+    pageUrl: "https://en.wikipedia.org/wiki/Nude_Descending_a_Staircase,_No._2"
+  },
+  {
+    id: 43,
+    title: "El Triunfo de Baco",
+    artist: "Diego Velázquez",
+    year: "1629",
+    medium: "Óleo sobre lienzo",
+    museum: "Museo del Prado, Madrid",
+    dimensions: "165 × 225 cm",
+    genre: "Barroco",
+    description: "Representación mitológica de Baco rodeado de bebedores que desafía la composición clásica.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Vel%C3%A1zquez_-_El_Triunfo_de_Baco_o_Los_Borrachos_%28Museo_del_Prado%2C_1628-29%29.jpg/1280px-Vel%C3%A1zquez_-_El_Triunfo_de_Baco_o_Los_Borrachos_%28Museo_del_Prado%2C_1628-29%29.jpg",
+    pageUrl: "https://es.wikipedia.org/wiki/El_Triunfo_de_Baco"
+  }
+];
